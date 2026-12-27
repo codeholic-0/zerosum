@@ -1,8 +1,10 @@
 package dev.zen.zerosum.relay.outbox;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import dev.zen.zerosum.relay.outbox.support.PostgresTestSupport;
+import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -88,5 +90,46 @@ class OutboxAutoConfigurationIntegrationTest extends PostgresTestSupport {
                             assertThat(context).hasSingleBean(OutboxPublisher.class);
                             assertThat(context.getBean(OutboxPublisher.class)).isSameAs(custom);
                         });
+    }
+
+    @Test
+    void cleanupIsOffByDefault() {
+        runner().run(
+                        context ->
+                                assertThat(context)
+                                        .hasNotFailed()
+                                        .doesNotHaveBean(OutboxCleanupJob.class));
+    }
+
+    @Test
+    void cleanupCanBeSwitchedOn() {
+        runner().withPropertyValues(
+                        "relay.outbox.cleanup.enabled=true",
+                        "relay.outbox.cleanup.initial-delay=P1D")
+                .run(
+                        context ->
+                                assertThat(context)
+                                        .hasNotFailed()
+                                        .hasSingleBean(OutboxCleanupJob.class));
+    }
+
+    @Test
+    void enabledCleanupRunsOnItsOwnWithoutTheApplicationEnablingScheduling() {
+        jdbc.sql(
+                        """
+                    insert into outbox (id, aggregatetype, aggregateid, type, event_version, payload, created_at)
+                    values (gen_random_uuid(), 'thing', 'a-1', 'ThingHappened', 1, cast('{}' as jsonb),
+                            now() - interval '10 days')
+                    """)
+                .update();
+
+        runner().withPropertyValues(
+                        "relay.outbox.cleanup.enabled=true",
+                        "relay.outbox.cleanup.initial-delay=PT0S",
+                        "relay.outbox.cleanup.interval=PT1S")
+                .run(
+                        context ->
+                                await().atMost(Duration.ofSeconds(20))
+                                        .untilAsserted(() -> assertThat(outboxRows()).isZero()));
     }
 }

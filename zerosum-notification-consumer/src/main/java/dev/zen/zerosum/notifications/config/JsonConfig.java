@@ -13,7 +13,7 @@ public class JsonConfig {
      * DONT break this consumer.
      */
     @Bean
-    JsonMapper jsonMapper() {
+    public JsonMapper jsonMapper() {
         return JsonMapper.builder()
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .build();
