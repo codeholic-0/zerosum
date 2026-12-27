@@ -1,0 +1,42 @@
+{"properties": [
+  {
+    "name": "zerosum.idempotency.ttl",
+    "type": "java.lang.String",
+    "description": "A description for 'zerosum.idempotency.ttl'"
+  },
+  {
+    "name": "zerosum.idempotency.cleanup_interval",
+    "type": "java.lang.String",
+    "description": "A description for 'zerosum.idempotency.cleanup_interval'"
+  },
+  {
+    "name": "zerosum.idempotency.cleanup_initial_delay",
+    "type": "java.lang.String",
+    "description": "A description for 'zerosum.idempotency.cleanup_initial_delay'"
+  },
+  {
+    "name": "zerosum.idempotency.cleanup_initial_delay",
+    "type": "java.lang.String",
+    "description": "A description for 'zerosum.idempotency.cleanup_initial_delay'"
+  },
+  {
+    "name": "zerosum.idempotency.cleanup_batch_size",
+    "type": "java.lang.String",
+    "description": "A description for 'zerosum.idempotency.cleanup_batch_size'"
+  },
+  {
+    "name": "relay.outbox.cleanup.enabled",
+    "type": "java.lang.String",
+    "description": "A description for 'relay.outbox.cleanup.enabled'"
+  },
+  {
+    "name": "relay.outbox.cleanup.retention",
+    "type": "java.lang.Boolean",
+    "description": "A description for 'relay.outbox.cleanup.retention'"
+  },
+  {
+    "name": "relay.outbox.cleanup.retention",
+    "type": "java.lang.String",
+    "description": "A description for 'relay.outbox.cleanup.retention'"
+  }
+]}

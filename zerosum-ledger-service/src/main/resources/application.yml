@@ -1,3 +1,9 @@
+relay:
+  outbox:
+    cleanup:
+      enabled: true
+      retention: P3D
+
 spring:
   application:
     name: zerosum-ledger-service
